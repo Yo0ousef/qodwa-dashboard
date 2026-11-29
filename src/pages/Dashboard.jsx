@@ -248,7 +248,7 @@ export default function Dashboard({ session }) {
                 <option value="">--- 🆕 إضافة شخصية جديدة ---</option>
                 {records.map(r => (
                   <option key={r.id} value={r.id}>
-                    {r.name_ui ? r.nickname : r.name_ui}
+                    {r.name_ui ? r.name_ui : r.name_ui}
                   </option>
                 ))}
               </select>
