@@ -34,7 +34,7 @@ export default function Dashboard({ session }) {
 
   const fetchRecords = async () => {
     setFetchLoading(true);
-    const { data, error } = await supabase.from(table).select('id, name, nickname, lineage, looks, sons, death, stories, resources, videos').order('name');
+    const { data, error } = await supabase.from(table).select('id, name, name_ui, nickname, lineage, looks, sons, death, stories, resources, videos').order('name');
     if (!error && data) {
       setRecords(data);
     }
@@ -248,7 +248,7 @@ export default function Dashboard({ session }) {
                 <option value="">--- 🆕 إضافة شخصية جديدة ---</option>
                 {records.map(r => (
                   <option key={r.id} value={r.id}>
-                    {r.name_ui ? r.name_ui : r.name_ui}
+                    {r.name_ui || r.name}
                   </option>
                 ))}
               </select>
